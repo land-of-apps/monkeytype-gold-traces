@@ -1,0 +1,14 @@
+name: monkeytype-backend
+language: javascript
+appmap_dir: tmp/appmap
+packages:
+  - path: src
+    exclude:
+      - node_modules
+  - path: ../packages/util/src
+    exclude:
+      - node_modules
+  - module: mongodb
+    shallow: true
+  - module: simple-git
+    shallow: true

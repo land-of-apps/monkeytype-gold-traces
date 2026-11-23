@@ -1,0 +1,28 @@
+counts_a_player_with_no_friends_as_one_entry_on_their_own_friends_leaderboard.appmap.json test_status: failed events: 84
+  mongodb.updateOne { uid: '6ab2a846fecc1f27e46640f3' }
+mongodb.updateOne { uid: '6ab2a846fecc1f27e46640f3' }
+  mongodb.findOne { uid: '6ab2a846fecc1f27e46640f3' }
+    mongodb.find { uid: '6ab2a846fecc1f27e46640f3' }
+  mongodb.updateOne { uid: '6ab2a846fecc1f27e46640f4' }
+mongodb.updateOne { uid: '6ab2a846fecc1f27e46640f4' }
+  mongodb.findOne { uid: '6ab2a846fecc1f27e46640f4' }
+    mongodb.find { uid: '6ab2a846fecc1f27e46640f4' }
+      mongodb.findOne 
+        mongodb.find {}
+  mongodb.aggregate [
+  { '$match': [Object] },
+  { '$sort': [Object] },
+  { '$project': [Object] },
+  { '$add
+  mongodb.aggregate [
+  { '$bucket': [Object] },
+  { '$replaceRoot': [Object] },
+  { '$group': [Object] },
+  {
+leaderboards.getCount -> Promise { 0 }
+  connections.aggregateWithAcceptedConnections -> Promise { [] }
+    mongodb.aggregate [
+  { '$match': [Object] },
+  { '$project': [Object] },
+  { '$group': [Object] },
+  { '$pr

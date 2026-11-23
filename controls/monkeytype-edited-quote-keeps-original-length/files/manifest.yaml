@@ -1,0 +1,32 @@
+# Gold-traces manifest for the moderator quote-approval path. See the appmap-gold-traces skill.
+schema_version: 2
+
+revisions:
+  base: {sha: b9e6b7ed21f451bfd1943e8cd16d48aaa0c083a6, committed: "2026-08-14T12:07:04Z", note: master before monkeytype/monkeytype#8274}
+  head: {sha: 3fe152037fb8f877faf54150ee9fcc8f307b0a13, committed: "2026-08-14T12:10:18Z", note: the squash commit of monkeytype/monkeytype#8274}
+
+commands:
+  framework: vitest
+  runner: >-
+    npx appmap-node pnpm vitest run --project=integration
+    __tests__/__integration__/dal/new-quotes-approve.spec.ts
+  cwd: backend
+  record_env: {}   # MongoDB and Redis come from the suite's own Testcontainers; the quotes git repo is ../monkeytype-new-quotes
+
+entries:
+  - feature: quote-approve-no-edit
+    test_file: backend/__tests__/__integration__/dal/new-quotes-approve.spec.ts
+    test_name: approve without edits keeps the submitted text and its length
+    appmap_path: files/traces/{base,head}/approve_no_edit.appmap.json
+    summary: >-
+      Control. approve(quoteId, undefined, undefined, "moderator"): findOne on new-quotes, read and
+      parse english.json, write it back, commit, push, deleteOne. Returned length 58 for a 58-character
+      text on both sides. 30 events on both sides. Passes on both.
+  - feature: quote-approve-edited-text
+    test_file: backend/__tests__/__integration__/dal/new-quotes-approve.spec.ts
+    test_name: approve with an edited text stores the edited text's length
+    appmap_path: files/traces/{base,head}/approve_edited_text.appmap.json
+    summary: >-
+      approve(quoteId, <226-character edit>, "Edsger W. Dijkstra", "moderator") on a 58-character
+      submission. Same call tree on both sides. BASE returns and persists length 58 (24 events, test
+      failed on the length assertion); HEAD returns and persists 226 (30 events, passed).

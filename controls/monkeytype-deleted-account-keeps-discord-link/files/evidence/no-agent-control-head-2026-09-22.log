@@ -1,0 +1,13 @@
+[MIXED_EXPORTS] Warning: Entry module "vitest.config.ts" is using named (including "default", "projects") and default exports together. Consumers of your bundle will have to use `chunk.default` to access the default export, which may not be what you want. Use `output.exports: "named"` to disable this warning.
+ RUN  v4.1.0 /home/ubuntu/work/mt-8166-head/backend
+MongoDB starting...
+MongoDB is running on mongodb://localhost:32806
+Redis starting...
+Redis is running on redis://localhost:32807
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  15:44:57
+   Duration  3.14s (transform 675ms, setup 148ms, import 1.05s, tests 156ms, environment 0ms)
+MongoDB stopping...
+Redis stopping...
+Containers stopped.

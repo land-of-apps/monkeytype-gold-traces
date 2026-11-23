@@ -1,0 +1,6 @@
+MongoDB is running on mongodb://localhost:32816
+Redis is running on redis://localhost:32817
+ Test Files  1 failed | 11 passed (12)
+      Tests  178 passed (191)
+   Duration  3.47s (transform 776ms, setup 1.82s, import 2.23s, tests 2.80s, environment 1ms)
+75 per-test recordings written under tmp/appmap/vitest (weekly-xp-leaderboard.spec.ts failed inside appmap-node's process-recording cleanup, see README)

@@ -1,0 +1,51 @@
+# Gold-traces manifest for the friends-only leaderboard reads and the personal-best write. See the appmap-gold-traces skill.
+schema_version: 2
+
+revisions:
+  base: {sha: f5cb8e2c42147bae6ffa0f5cb02923c6fc24e8b5, committed: "2026-05-11T14:29:35Z", note: master before monkeytype/monkeytype#7837}
+  head: {sha: 2f7b439c27fed85cacefc07710075171d1f74f4a, committed: "2026-05-12T11:54:48Z", note: the squash commit of monkeytype/monkeytype#7837}
+
+commands:
+  framework: vitest
+  runner: >-
+    npx appmap-node pnpm vitest run --project=integration-isolated
+    __tests__/__integration__/dal/leaderboard-friends-count.isolated.spec.ts
+  cwd: backend
+  record_env: {}   # MongoDB and Redis come from the suite's own Testcontainers
+
+entries:
+  - feature: friends-leaderboard-count-no-friends
+    test_file: backend/__tests__/__integration__/dal/leaderboard-friends-count.isolated.spec.ts
+    test_name: counts a player with no friends as one entry on their own friends leaderboard
+    appmap_path: files/traces/{base,head}/counts_a_player_with_no_friends_as_one_entry_on_their_own_friends_leaderboard.appmap.json
+    summary: >-
+      Two players on the time-60 english board, no connections. getCount(..., me.uid) runs
+      aggregateWithAcceptedConnections over connections; $match finds no row, $group appends nothing, the
+      $lookup never runs, result 0. Fails on both sides. BASE ends the pipeline in $project, HEAD in $count.
+  - feature: friends-leaderboard-page-and-rank-no-friends
+    test_file: backend/__tests__/__integration__/dal/leaderboard-friends-count.isolated.spec.ts
+    test_name: lists and ranks a player with no friends on their own friends leaderboard
+    appmap_path: files/traces/{base,head}/lists_and_ranks_a_player_with_no_friends_on_their_own_friends_leaderboard.appmap.json
+    summary: >-
+      Same setup. get(..., friendsOnlyUid) -> [], getRank(..., friendsOnly) -> null, one empty aggregate each.
+      Fails on both sides.
+  - feature: friends-leaderboard-count-one-friend
+    test_file: backend/__tests__/__integration__/dal/leaderboard-friends-count.isolated.spec.ts
+    test_name: counts the player and one accepted friend as two
+    appmap_path: files/traces/{base,head}/counts_the_player_and_one_accepted_friend_as_two.appmap.json
+    summary: >-
+      Control. One accepted connection, the pipeline returns the friend and the player, getCount 2 on both sides.
+  - feature: personal-best-write
+    test_file: backend/__tests__/__integration__/dal/leaderboard-friends-count.isolated.spec.ts
+    test_name: stores the new personal best and its leaderboard entry together
+    appmap_path: files/traces/{base,head}/stores_the_new_personal_best_and_its_leaderboard_entry_together.appmap.json
+    summary: >-
+      checkIfPb with a new time-60 best. BASE two users.updateOne (personalBests, then lbPersonalBests), HEAD one.
+      Same stored document, passes on both sides.
+  - feature: baseline-friends-only-two-friends
+    test_file: backend/__tests__/__integration__/dal/leaderboards.isolated.spec.ts
+    test_name: getCount / getRank should get for friends only
+    appmap_path: files/traces/{base,head}/baseline_should_get_for_friends_only.appmap.json
+    summary: >-
+      The project's own test, two accepted friends, getCount 3 on both sides. The only baseline recording that
+      shows the PR's pipeline drift ($project to $count).

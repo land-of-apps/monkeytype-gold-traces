@@ -1,0 +1,10 @@
+[1m[46m RUN [49m[22m [36mv4.1.0 [39m[90m/home/ubuntu/work/mt-8087-base/backend[39m
+[36mMongoDB starting...[0m
+[32mMongoDB is running on mongodb://localhost:32819[0m
+[36mRedis starting...[0m
+[32mRedis is running on redis://localhost:32820[0m
+[2m Test Files [22m [1m[32m12 passed[39m[22m[90m (12)[39m
+[2m      Tests [22m [1m[32m191 passed[39m[22m[90m (191)[39m
+[36mMongoDB stopping...[0m
+[36mRedis stopping...[0m
+recordings: 192

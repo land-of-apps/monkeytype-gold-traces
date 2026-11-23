@@ -1,0 +1,8 @@
+== base
+Cached:    0 cached, 6 total
+  Time:    18.006s 
+
+== head
+Cached:    5 cached, 6 total
+  Time:    11.977s 
+

@@ -1,0 +1,13 @@
+keeps_refusing_a_second_address_in_the_same_-64_after_the_first_is_exhausted.appmap.json test_status: failed events: 784
+  1 GET /users/checkName/ratelimitprobe  ip=2001:db8:b::1  key='2001:db8:b::1'  -> 200
+  2 GET /users/checkName/ratelimitprobe  ip=2001:db8:b::1  key='2001:db8:b::1'  -> 200
+  3 GET /users/checkName/ratelimitprobe  ip=2001:db8:b::1  key='2001:db8:b::1'  -> 200
+  4 GET /users/checkName/ratelimitprobe  ip=2001:db8:b::1  key='2001:db8:b::1'  -> 200
+  5 GET /users/checkName/ratelimitprobe  ip=2001:db8:b::1  key='2001:db8:b::1'  -> 200
+  6 GET /users/checkName/ratelimitprobe  ip=2001:db8:b::1  key='2001:db8:b::1'  -> 200
+  7 GET /users/checkName/ratelimitprobe  ip=2001:db8:b::1  key='2001:db8:b::1'  -> 200
+  8 GET /users/checkName/ratelimitprobe  ip=2001:db8:b::1  key='2001:db8:b::1'  -> 200
+  9 GET /users/checkName/ratelimitprobe  ip=2001:db8:b::1  key='2001:db8:b::1'  -> 200
+ 10 GET /users/checkName/ratelimitprobe  ip=2001:db8:b::1  key='2001:db8:b::1'  -> 200
+ 11 GET /users/checkName/ratelimitprobe  ip=2001:db8:b::1  key='2001:db8:b::1'  -> 429  429 handler
+ 12 GET /users/checkName/ratelimitprobe  ip=2001:db8:b::2  key='2001:db8:b::2'  -> 200

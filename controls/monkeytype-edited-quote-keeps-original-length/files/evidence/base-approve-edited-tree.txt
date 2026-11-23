@@ -1,0 +1,30 @@
+files/traces/base/approve_edited_text.appmap.json  test_status=failed  events=24
+new-quotes.getNewQuoteCollection()  src/dal/new-quotes.ts:50
+new-quotes.deleteMany(filter={})  mongodb/new-quotes:1
+new-quotes.getNewQuoteCollection()  src/dal/new-quotes.ts:50
+new-quotes.insertOne(doc={
+  _id: ObjectId { buffer: [Buf)  mongodb/new-quotes:2
+new-quotes.approve(quoteId='6ab2a025dbc66b68c0b79fd4', editQuote='Simplicity is prerequisite for , editSource='Edsger W. Dijkstra', name='moderator')  src/dal/new-quotes.ts:144
+  new-quotes.getNewQuoteCollection()  src/dal/new-quotes.ts:50
+  new-quotes.findOne(filter={ _id: ObjectId { buffer: [Buffe)  mongodb/new-quotes:3
+    new-quotes.find(filter={ _id: ObjectId { buffer: [Buffe, options={})  mongodb/new-quotes:4
+  json.E(r='{\n' +
+  '  "language": "englis, e=ZodObject {
+  spa: [Function: bo)  ../packages/util/src/json.ts:19
+    trycatch.c(r=[Function (anonymous)])  ../packages/util/src/trycatch.ts:26
+  new-quotes.getNewQuoteCollection()  src/dal/new-quotes.ts:50
+  new-quotes.deleteOne(filter={ _id: ObjectId { buffer: [Buffe)  mongodb/new-quotes:5
+
+approve returned:
+  text length (measured) = 226
+  length (field)         = 58
+  Promise { {
+    quote: {
+      text: 'Simplicity is prerequisite for reliability, Edsger Dijkstra wrote in 1975, and every layer of accidental complexity a system takes on is a liability that its maintainers pay for long after the person who added it has moved on.',
+      source: 'Edsger W. Dijkstra',
+      length: 58,
+      approvedBy: 'moderator',
+      id: 3
+    },
+    message: 'Added quote to english.json.'
+  } }

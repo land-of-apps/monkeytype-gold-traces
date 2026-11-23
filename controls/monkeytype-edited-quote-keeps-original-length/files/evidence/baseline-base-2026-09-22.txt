@@ -1,0 +1,22 @@
+- /home/ubuntu/.npm/_npx/c76987c9a3c183fa/node_modules/appmap-node/dist/register.js
+- /home/ubuntu/.npm/_npx/c76987c9a3c183fa/node_modules/appmap-node/dist/register.js
+- /home/ubuntu/.npm/_npx/c76987c9a3c183fa/node_modules/appmap-node/dist/register.js
+- /home/ubuntu/.npm/_npx/c76987c9a3c183fa/node_modules/appmap-node/dist/register.js
+ RUN  v4.1.0 /home/ubuntu/work/mt-8274-base/backend
+MongoDB starting...
+MongoDB is running on mongodb://localhost:32792
+Redis starting...
+Redis is running on redis://localhost:32793
+     × approve with an edited text stores the edited text's length 119ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL   integration  __tests__/__integration__/dal/new-quotes-approve.spec.ts > moderator approves a new quote > approve with an edited text stores the edited text's length
+AssertionError: expected 58 to be 226 // Object.is equality
+- Expected
++ Received
+- 226
++ 58
+ Test Files  1 failed | 12 passed (13)
+      Tests  1 failed | 192 passed (193)
+   Duration  3.60s (transform 1.08s, setup 2.34s, import 2.28s, tests 3.11s, environment 1ms)
+MongoDB stopping...
+Redis stopping...

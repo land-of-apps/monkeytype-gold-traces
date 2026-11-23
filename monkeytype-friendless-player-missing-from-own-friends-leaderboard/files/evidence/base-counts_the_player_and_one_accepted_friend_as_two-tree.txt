@@ -1,0 +1,32 @@
+counts_the_player_and_one_accepted_friend_as_two.appmap.json test_status: succeeded events: 110
+  mongodb.updateOne { uid: '6ab2a83c87f491ab9dc0b20b' }
+mongodb.updateOne { uid: '6ab2a83c87f491ab9dc0b20b' }
+  mongodb.findOne { uid: '6ab2a83c87f491ab9dc0b20b' }
+    mongodb.find { uid: '6ab2a83c87f491ab9dc0b20b' }
+  mongodb.updateOne { uid: '6ab2a83c87f491ab9dc0b20c' }
+mongodb.updateOne { uid: '6ab2a83c87f491ab9dc0b20c' }
+  mongodb.findOne { uid: '6ab2a83c87f491ab9dc0b20c' }
+    mongodb.find { uid: '6ab2a83c87f491ab9dc0b20c' }
+  mongodb.updateOne { uid: '6ab2a83c87f491ab9dc0b20d' }
+mongodb.updateOne { uid: '6ab2a83c87f491ab9dc0b20d' }
+  mongodb.findOne { uid: '6ab2a83c87f491ab9dc0b20d' }
+    mongodb.find { uid: '6ab2a83c87f491ab9dc0b20d' }
+  mongodb.aggregate [
+  { '$match': [Object] },
+  { '$sort': [Object] },
+  { '$project': [Object] },
+  { '$add
+  mongodb.aggregate [
+  { '$bucket': [Object] },
+  { '$replaceRoot': [Object] },
+  { '$group': [Object] },
+  {
+  mongodb.countDocuments { initiatorUid: '6ab2a83c87f491ab9dc0b20d' }
+mongodb.updateOne { _id: ObjectId { buffer: [Buffer [Uint8Array]] } }
+leaderboards.getCount -> Promise { 2 }
+  connections.aggregateWithAcceptedConnections -> Promise { [ { _id: [ObjectId] }, { _id: [ObjectId] } ] }
+    mongodb.aggregate [
+  { '$match': [Object] },
+  { '$project': [Object] },
+  { '$group': [Object] },
+  { '$pr

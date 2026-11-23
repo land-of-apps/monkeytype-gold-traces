@@ -1,0 +1,40 @@
+# Gold-traces manifest for the account-deletion path. See the appmap-gold-traces skill.
+schema_version: 2
+
+revisions:
+  base: {sha: 45808f48b93dfff1a667f511555dfd78fdca8f08, committed: "2026-06-29T11:07:47Z", note: master before monkeytype/monkeytype#8166}
+  head: {sha: ee2438fe5bbfd807d8c6befb6acaf90afdb2c430, committed: "2026-06-29T11:08:38Z", note: the squash commit of monkeytype/monkeytype#8166}
+
+commands:
+  framework: vitest
+  runner: >-
+    npx appmap-node pnpm vitest run --project=integration
+    __tests__/__integration__/api/user-delete-unlinks-discord.spec.ts
+  cwd: backend
+  record_env: {}   # MongoDB and Redis come from the suite's own Testcontainers; the george-tasks queue is bound to that Redis
+
+entries:
+  - feature: delete-user-removes-document
+    test_file: backend/__tests__/__integration__/api/user-delete-unlinks-discord.spec.ts
+    test_name: removes the user from the database
+    appmap_path: files/traces/{base,head}/removes_the_user_from_the_database.appmap.json
+    summary: >-
+      DELETE /users as a Discord-linked user. Auth middleware, controller deleteUser, nine deleteOne/deleteMany
+      calls across users, logs, ape-keys, presets, configs, results, connections, two Redis leaderboard purges,
+      the important log insert, 200. Passes on both sides.
+  - feature: delete-linked-user-enqueues-unlink
+    test_file: backend/__tests__/__integration__/api/user-delete-unlinks-discord.spec.ts
+    test_name: tells George to unlink the Discord account
+    appmap_path: files/traces/{base,head}/tells_George_to_unlink_the_Discord_account.appmap.json
+    summary: >-
+      Same request. BASE: the same tree, no queue call, the george-tasks queue in Redis stays empty, test
+      failed (770 events). HEAD: GeorgeQueue.unlinkDiscord, buildGeorgeTask, MonkeyQueue.add('unlinkDiscord',
+      {args: [discordId, uid]}) between connections.deleteByUid and addImportantLog, one job in the queue,
+      test passed (776 events).
+  - feature: delete-unlinked-user-no-task
+    test_file: backend/__tests__/__integration__/api/user-delete-unlinks-discord.spec.ts
+    test_name: sends no unlink task for an account that was never linked
+    appmap_path: files/traces/{base,head}/sends_no_unlink_task_for_an_account_that_was_never_linked.appmap.json
+    summary: >-
+      Control. The user's discordId is unset first. Identical tree on both sides, no queue call, queue empty,
+      passes on both.

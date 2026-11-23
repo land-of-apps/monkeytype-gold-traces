@@ -1,0 +1,33 @@
+lists_and_ranks_a_player_with_no_friends_on_their_own_friends_leaderboard.appmap.json test_status: failed events: 86
+  mongodb.updateOne { uid: '6ab2a83c87f491ab9dc0b208' }
+mongodb.updateOne { uid: '6ab2a83c87f491ab9dc0b208' }
+  mongodb.findOne { uid: '6ab2a83c87f491ab9dc0b208' }
+    mongodb.find { uid: '6ab2a83c87f491ab9dc0b208' }
+  mongodb.updateOne { uid: '6ab2a83c87f491ab9dc0b209' }
+mongodb.updateOne { uid: '6ab2a83c87f491ab9dc0b209' }
+  mongodb.findOne { uid: '6ab2a83c87f491ab9dc0b209' }
+    mongodb.find { uid: '6ab2a83c87f491ab9dc0b209' }
+  mongodb.aggregate [
+  { '$match': [Object] },
+  { '$sort': [Object] },
+  { '$project': [Object] },
+  { '$add
+  mongodb.aggregate [
+  { '$bucket': [Object] },
+  { '$replaceRoot': [Object] },
+  { '$group': [Object] },
+  {
+leaderboards.get -> Promise { [] }
+  connections.aggregateWithAcceptedConnections -> Promise { [] }
+    mongodb.aggregate [
+  { '$match': [Object] },
+  { '$project': [Object] },
+  { '$group': [Object] },
+  { '$pr
+leaderboards.getRank -> Promise { null }
+  connections.aggregateWithAcceptedConnections -> Promise { [] }
+    mongodb.aggregate [
+  { '$match': [Object] },
+  { '$project': [Object] },
+  { '$group': [Object] },
+  { '$pr

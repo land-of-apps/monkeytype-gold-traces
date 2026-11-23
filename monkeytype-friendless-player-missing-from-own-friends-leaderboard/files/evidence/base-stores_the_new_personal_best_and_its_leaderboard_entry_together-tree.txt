@@ -1,0 +1,10 @@
+stores_the_new_personal_best_and_its_leaderboard_entry_together.appmap.json test_status: succeeded events: 52
+  mongodb.updateOne { uid: '6ab2a83c87f491ab9dc0b211' }
+mongodb.updateOne { uid: '6ab2a83c87f491ab9dc0b211' }
+  mongodb.findOne { uid: '6ab2a83c87f491ab9dc0b211' }
+    mongodb.find { uid: '6ab2a83c87f491ab9dc0b211' }
+user.checkIfPb -> Promise { true }
+  mongodb.updateOne { uid: '6ab2a83c87f491ab9dc0b211' }
+  mongodb.updateOne { uid: '6ab2a83c87f491ab9dc0b211' }
+  mongodb.findOne { uid: '6ab2a83c87f491ab9dc0b211' }
+    mongodb.find { uid: '6ab2a83c87f491ab9dc0b211' }

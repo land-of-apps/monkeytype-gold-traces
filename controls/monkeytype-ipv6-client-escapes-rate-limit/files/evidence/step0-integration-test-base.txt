@@ -1,0 +1,8 @@
+[36mMongoDB starting...[0m
+[32mMongoDB is running on mongodb://localhost:32842[0m
+[36mRedis starting...[0m
+[32mRedis is running on redis://localhost:32843[0m
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[36mMongoDB stopping...[0m
+[36mRedis stopping...[0m

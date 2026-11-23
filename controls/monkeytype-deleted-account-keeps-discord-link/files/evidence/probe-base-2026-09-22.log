@@ -1,0 +1,61 @@
+(Λ) Running with appmap-node version 2.27.0
+(Λ) Using config file /home/ubuntu/work/mt-8166-base/backend/appmap.yml
+(Λ) could not pre-patch 'mongodb' for instrumentation: Cannot find module 'mongodb'
+Require stack:
+- /home/ubuntu/.npm/_npx/c76987c9a3c183fa/node_modules/appmap-node/dist/register.js
+(Λ) could not pre-patch 'simple-git' for instrumentation: Cannot find module 'simple-git'
+Require stack:
+- /home/ubuntu/.npm/_npx/c76987c9a3c183fa/node_modules/appmap-node/dist/register.js
+(Λ) could not pre-patch 'mongodb' for instrumentation: Cannot find module 'mongodb'
+Require stack:
+- /home/ubuntu/.npm/_npx/c76987c9a3c183fa/node_modules/appmap-node/dist/register.js
+(Λ) could not pre-patch 'simple-git' for instrumentation: Cannot find module 'simple-git'
+Require stack:
+- /home/ubuntu/.npm/_npx/c76987c9a3c183fa/node_modules/appmap-node/dist/register.js
+[MIXED_EXPORTS] Warning: Entry module "vitest.config.ts" is using named (including "default", "projects") and default exports together. Consumers of your bundle will have to use `chunk.default` to access the default export, which may not be what you want. Use `output.exports: "named"` to disable this warning.
+ RUN  v4.1.0 /home/ubuntu/work/mt-8166-base/backend
+MongoDB starting...
+MongoDB is running on mongodb://localhost:32808
+Redis starting...
+Redis is running on redis://localhost:32809
+stdout | __tests__/__integration__/api/user-delete-unlinks-discord.spec.ts > deleting an account linked to Discord > tells George to unlink the Discord account
+user_deleted	6ab2a2863a2a827c0ead7360	"probe@example.com probeuser"
+stdout | __tests__/__integration__/api/user-delete-unlinks-discord.spec.ts > deleting an account linked to Discord
+Loading custom redis scripts...
+stderr | __tests__/__integration__/api/user-delete-unlinks-discord.spec.ts
+No anticheat module found. Continuing in dev mode, results will not be validated.
+ ❯  integration  __tests__/__integration__/api/user-delete-unlinks-discord.spec.ts (3 tests | 1 failed) 178ms
+     × tells George to unlink the Discord account 32ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL   integration  __tests__/__integration__/api/user-delete-unlinks-discord.spec.ts > deleting an account linked to Discord > tells George to unlink the Discord account
+AssertionError: expected [] to deep equally contain { name: 'unlinkDiscord', …(1) }
+- Expected:
+{
+  "data": {
+    "args": [
+      "123456789012345678",
+      "6ab2a2863a2a827c0ead7360",
+    ],
+    "name": "unlinkDiscord",
+  },
+  "name": "unlinkDiscord",
+}
++ Received:
+[]
+ ❯ __tests__/__integration__/api/user-delete-unlinks-discord.spec.ts:79:18
+     77|
+     78|     const jobs = await georgeJobs();
+     79|     expect(jobs).toContainEqual({
+       |                  ^
+     80|       name: "unlinkDiscord",
+     81|       data: { name: "unlinkDiscord", args: [DISCORD_ID, uid] },
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed (3)
+   Start at  15:45:07
+   Duration  3.21s (transform 633ms, setup 177ms, import 1.27s, tests 178ms, environment 0ms)
+MongoDB stopping...
+(Λ) Wrote 3 AppMaps to /home/ubuntu/work/mt-8166-base/backend/tmp/appmap/vitest/
+Redis stopping...
+Containers stopped.
+(Λ) Wrote /home/ubuntu/work/mt-8166-base/backend/tmp/appmap/process/2026-09-22T15-45-06.668Z.appmap.json

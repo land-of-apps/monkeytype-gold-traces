@@ -1,0 +1,8 @@
+{
+  "language": "english",
+  "groups": [[0, 100], [101, 300], [301, 600], [601, 9999]],
+  "quotes": [
+    {"text": "The quick brown fox jumps over the lazy dog.", "source": "Pangram", "length": 44, "id": 1},
+    {"text": "It was the best of times, it was the worst of times, it was the age of wisdom, it was the age of foolishness, it was the epoch of belief, it was the epoch of incredulity.", "source": "A Tale of Two Cities", "length": 170, "id": 2}
+  ]
+}

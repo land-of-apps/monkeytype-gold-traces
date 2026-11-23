@@ -1,0 +1,82 @@
+[33m[MIXED_EXPORTS] Warning:[0m Entry module "vitest.config.ts" is using named (including "default", "projects") and default exports together. Consumers of your bundle will have to use `chunk.default` to access the default export, which may not be what you want. Use `output.exports: "named"` to disable this warning.
+
+
+[1m[46m RUN [49m[22m [36mv4.1.0 [39m[90m$WORK/mt-7837-head/backend[39m
+
+[36mMongoDB starting...[0m
+[32mMongoDB is running on mongodb://localhost:32871[0m
+[36mRedis starting...[0m
+[32mRedis is running on redis://localhost:32872[0m
+Warning: A vi.mock("../../src/init/db") call in "$WORK/mt-7837-head/backend/__tests__/__integration__/setup-integration-tests.ts" is not at the top level of the module. Although it appears nested, it will be hoisted and executed before any tests run. Move it to the top level to reflect its actual execution order. This will become an error in a future version.
+See: https://vitest.dev/guide/mocking/modules#how-it-works
+Warning: A vi.mock("../src/utils/logger") call in "$WORK/mt-7837-head/backend/__tests__/setup-common-mocks.ts" is not at the top level of the module. Although it appears nested, it will be hoisted and executed before any tests run. Move it to the top level to reflect its actual execution order. This will become an error in a future version.
+See: https://vitest.dev/guide/mocking/modules#how-it-works
+Warning: A vi.mock("swagger-stats") call in "$WORK/mt-7837-head/backend/__tests__/setup-common-mocks.ts" is not at the top level of the module. Although it appears nested, it will be hoisted and executed before any tests run. Move it to the top level to reflect its actual execution order. This will become an error in a future version.
+See: https://vitest.dev/guide/mocking/modules#how-it-works
+Warning: A vi.mock("firebase-admin") call in "$WORK/mt-7837-head/backend/__tests__/setup-common-mocks.ts" is not at the top level of the module. Although it appears nested, it will be hoisted and executed before any tests run. Move it to the top level to reflect its actual execution order. This will become an error in a future version.
+See: https://vitest.dev/guide/mocking/modules#how-it-works
+[90mstdout[2m | __tests__/__integration__/dal/leaderboard-friends-count.isolated.spec.ts[2m > [22m[2mfriends leaderboard count and personal best write[2m > [22m[2mcounts a player with no friends as one entry on their own friends leaderboard
+[22m[39mCached configuration is stale.
+
+[90mstdout[2m | __tests__/__integration__/dal/leaderboard-friends-count.isolated.spec.ts[2m > [22m[2mfriends leaderboard count and personal best write[2m > [22m[2mcounts a player with no friends as one entry on their own friends leaderboard
+[22m[39msystem_lb_update_english_time_60		"Aggregate 0.01819117099999994s, loop 0s, insert 0s, index 0.00984764199999995s, histogram 0.0049080...
+
+[90mstdout[2m | __tests__/__integration__/dal/leaderboard-friends-count.isolated.spec.ts[2m > [22m[2mfriends leaderboard count and personal best write[2m > [22m[2mlists and ranks a player with no friends on their own friends leaderboard
+[22m[39msystem_lb_update_english_time_60		"Aggregate 0.020040799000000106s, loop 0s, insert 0s, index 0.001416725999999926s, histogram 0.00129...
+
+ [31m❯[39m [30m[45m integration-isolated [49m[39m __tests__/__integration__/dal/leaderboard-friends-count.isolated.spec.ts [2m([22m[2m4 tests[22m[2m | [22m[31m2 failed[39m[2m)[22m[32m 165[2mms[22m[39m
+[31m     [31m×[31m counts a player with no friends as one entry on their own friends leaderboard[39m[32m 64[2mms[22m[39m
+[31m     [31m×[31m lists and ranks a player with no friends on their own friends leaderboard[39m[32m 34[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 2 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[45m integration-isolated [49m[39m __tests__/__integration__/dal/leaderboard-friends-count.isolated.spec.ts[2m > [22mfriends leaderboard count and personal best write[2m > [22mcounts a player with no friends as one entry on their own friends leaderboard
+[31m[1mAssertionError[22m: expected +0 to deeply equal 1[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 1[39m
+[31m+ 0[39m
+
+[36m [2m❯[22m __tests__/__integration__/dal/leaderboard-friends-count.isolated.spec.ts:[2m23:77[22m[39m
+    [90m 21|[39m     [35mawait[39m [33mLeaderboardsDal[39m[33m.[39m[34mupdate[39m([32m"time"[39m[33m,[39m [32m"60"[39m[33m,[39m [32m"english"[39m)[33m;[39m
+    [90m 22|[39m
+    [90m 23|[39m     expect(await LeaderboardsDal.getCount("time", "60", "english", me.…
+    [90m   |[39m                                                                             [31m^[39m
+    [90m 24|[39m   })[33m;[39m
+    [90m 25|[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[45m integration-isolated [49m[39m __tests__/__integration__/dal/leaderboard-friends-count.isolated.spec.ts[2m > [22mfriends leaderboard count and personal best write[2m > [22mlists and ranks a player with no friends on their own friends leaderboard
+[31m[1mAssertionError[22m: expected null to deeply equal ObjectContaining{…}[39m
+
+[32m- Expected:[39m
+ObjectContaining {
+  "friendsRank": 1,
+  "uid": "6ab2a83f0260e6d12e61081d",
+}
+
+[31m+ Received:[39m
+null
+
+[36m [2m❯[22m __tests__/__integration__/dal/leaderboard-friends-count.isolated.spec.ts:[2m33:18[22m[39m
+    [90m 31|[39m     const entries = await LeaderboardsDal.get("time", "60", "english",…
+    [90m 32|[39m     const rank = await LeaderboardsDal.getRank("time", "60", "english"…
+    [90m 33|[39m     expect(rank).toEqual(expect.objectContaining({ uid: me.uid, friend…
+    [90m   |[39m                  [31m^[39m
+    [90m 34|[39m     expect(entries).toEqual([expect.objectContaining({ uid: me.uid })]…
+    [90m 35|[39m   })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m2 failed[39m[22m[2m | [22m[1m[32m2 passed[39m[22m[90m (4)[39m
+[2m   Start at [22m 16:09:33
+[2m   Duration [22m 1.68s[2m (transform 114ms, setup 151ms, import 213ms, tests 165ms, environment 0ms)[22m
+
+[36mMongoDB stopping...[0m
+[36mRedis stopping...[0m
+[32mContainers stopped.[0m

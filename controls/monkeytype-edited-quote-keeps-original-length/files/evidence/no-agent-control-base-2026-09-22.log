@@ -1,0 +1,30 @@
+[MIXED_EXPORTS] Warning: Entry module "vitest.config.ts" is using named (including "default", "projects") and default exports together. Consumers of your bundle will have to use `chunk.default` to access the default export, which may not be what you want. Use `output.exports: "named"` to disable this warning.
+ RUN  v4.1.0 /home/ubuntu/work/mt-8274-base/backend
+MongoDB starting...
+MongoDB is running on mongodb://localhost:32798
+Redis starting...
+Redis is running on redis://localhost:32799
+ ❯  integration  __tests__/__integration__/dal/new-quotes-approve.spec.ts (2 tests | 1 failed) 281ms
+     × approve with an edited text stores the edited text's length 117ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL   integration  __tests__/__integration__/dal/new-quotes-approve.spec.ts > moderator approves a new quote > approve with an edited text stores the edited text's length
+AssertionError: expected 58 to be 226 // Object.is equality
+- Expected
++ Received
+- 226
++ 58
+ ❯ __tests__/__integration__/dal/new-quotes-approve.spec.ts:94:28
+     92|     expect(stored?.text).toBe(EDITED);
+     93|     // the persisted length must describe the persisted text ...
+     94|     expect(stored?.length).toBe(EDITED.length);
+       |                            ^
+     95|     // ... and place the quote in the length group its text belongs to
+     96|     expect(groupFor(file, stored?.length ?? -1)).toBe(
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (2)
+   Start at  15:36:14
+   Duration  2.24s (transform 66ms, setup 159ms, import 47ms, tests 281ms, environment 0ms)
+MongoDB stopping...
+Redis stopping...
+Containers stopped.

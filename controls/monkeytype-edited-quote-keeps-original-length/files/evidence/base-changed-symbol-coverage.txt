@@ -1,0 +1,11 @@
+Changed symbols in b9e6b7e..3fe1520: backend/src/dal/new-quotes.ts  approve()  (+4/-2)
+
+Baseline on BASE: the project's own integration project (vitest --project=integration,
+real MongoDB 5.0.13 and Redis 6.2.6 Testcontainers), recorded with appmap-node 2.27.0.
+  193 recordings written (191 project tests + the 2 probe tests, which ran because
+  --exclude was ignored by the project-scoped run; they are counted separately below)
+  recordings whose events include new-quotes.approve:   2   (both are the probe)
+  recordings from the project's own 191 tests reaching approve:   0
+
+So no existing test reaches the changed function on either side; a compare of the
+191 baselines says "0 changed" and proves nothing about the change. Stage 5 probe written.

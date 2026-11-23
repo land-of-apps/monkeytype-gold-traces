@@ -1,0 +1,75 @@
+[33m[MIXED_EXPORTS] Warning:[0m Entry module "vitest.config.ts" is using named (including "default", "projects") and default exports together. Consumers of your bundle will have to use `chunk.default` to access the default export, which may not be what you want. Use `output.exports: "named"` to disable this warning.
+
+
+[1m[46m RUN [49m[22m [36mv4.1.0 [39m[90m/home/ubuntu/work/mt-8087-base/backend[39m
+
+[36mMongoDB starting...[0m
+[32mMongoDB is running on mongodb://localhost:32827[0m
+[36mRedis starting...[0m
+[32mRedis is running on redis://localhost:32828[0m
+Warning: A vi.mock("../../src/init/db") call in "/home/ubuntu/work/mt-8087-base/backend/__tests__/__integration__/setup-integration-tests.ts" is not at the top level of the module. Although it appears nested, it will be hoisted and executed before any tests run. Move it to the top level to reflect its actual execution order. This will become an error in a future version.
+See: https://vitest.dev/guide/mocking/modules#how-it-works
+Warning: A vi.mock("../src/utils/logger") call in "/home/ubuntu/work/mt-8087-base/backend/__tests__/setup-common-mocks.ts" is not at the top level of the module. Although it appears nested, it will be hoisted and executed before any tests run. Move it to the top level to reflect its actual execution order. This will become an error in a future version.
+See: https://vitest.dev/guide/mocking/modules#how-it-works
+Warning: A vi.mock("swagger-stats") call in "/home/ubuntu/work/mt-8087-base/backend/__tests__/setup-common-mocks.ts" is not at the top level of the module. Although it appears nested, it will be hoisted and executed before any tests run. Move it to the top level to reflect its actual execution order. This will become an error in a future version.
+See: https://vitest.dev/guide/mocking/modules#how-it-works
+Warning: A vi.mock("firebase-admin") call in "/home/ubuntu/work/mt-8087-base/backend/__tests__/setup-common-mocks.ts" is not at the top level of the module. Although it appears nested, it will be hoisted and executed before any tests run. Move it to the top level to reflect its actual execution order. This will become an error in a future version.
+See: https://vitest.dev/guide/mocking/modules#how-it-works
+[90mstderr[2m | __tests__/__integration__/api/rate-limit-ipv6-subnet.spec.ts[2m > [22m[2mrate limit key for IPv6 clients (GET /users/checkName)[2m > [22m[2mkeeps refusing a second address in the same /64 after the first is exhausted
+[22m[39mError: Request limit reached, please try again later. Stack: undefined
+
+[90mstdout[2m | __tests__/__integration__/api/rate-limit-ipv6-subnet.spec.ts[2m > [22m[2mrate limit key for IPv6 clients (GET /users/checkName)
+[22m[39mLoading custom redis scripts...
+
+[90mstderr[2m | __tests__/__integration__/api/rate-limit-ipv6-subnet.spec.ts
+[22m[39mNo anticheat module found. Continuing in dev mode, results will not be validated.
+
+[90mstderr[2m | __tests__/__integration__/api/rate-limit-ipv6-subnet.spec.ts
+[22m[39mValidationError: Custom keyGenerator appears to use request IP without calling the ipKeyGenerator helper function for IPv6 addresses. This could allow IPv6 users to bypass limits. See https://express-rate-limit.github.io/ERR_ERL_KEY_GEN_IPV6/ for more information.
+    at Object.keyGeneratorIpFallback (file:///home/ubuntu/work/mt-8087-base/node_modules/[4m.pnpm[24m/express-rate-limit@8.5.2_express@5.2.0/node_modules/[4mexpress-rate-limit[24m/dist/index.mjs:624:13)
+    at Object.wrappedValidations.<computed> [as keyGeneratorIpFallback] (file:///home/ubuntu/work/mt-8087-base/node_modules/[4m.pnpm[24m/express-rate-limit@8.5.2_express@5.2.0/node_modules/[4mexpress-rate-limit[24m/dist/index.mjs:675:22)
+    at parseOptions (file:///home/ubuntu/work/mt-8087-base/node_modules/[4m.pnpm[24m/express-rate-limit@8.5.2_express@5.2.0/node_modules/[4mexpress-rate-limit[24m/dist/index.mjs:749:16)
+    at rateLimit (file:///home/ubuntu/work/mt-8087-base/node_modules/[4m.pnpm[24m/express-rate-limit@8.5.2_express@5.2.0/node_modules/[4mexpress-rate-limit[24m/dist/index.mjs:831:18)
+    at [90m/home/ubuntu/work/mt-8087-base/backend/[39msrc/middlewares/rate-limit.ts:139:32
+[90m    at processTicksAndRejections (node:internal/process/task_queues:105:5)[39m
+    at VitestModuleEvaluator._runInlinedModule (file:///home/ubuntu/work/mt-8087-base/node_modules/[4m.pnpm[24m/vitest@4.1.0_@opentelemetry+api@1.8.0_@types+node@24.9.1_happy-dom@20.8.9_jsdom@27.4.0__d0293d4d674de39f06af5678bb721047/node_modules/[4mvitest[24m/dist/module-evaluator.js:206:4)
+    at VitestModuleRunner.directRequest (file:///home/ubuntu/work/mt-8087-base/node_modules/[4m.pnpm[24m/vite@8.0.5_@emnapi+core@1.9.0_@emnapi+runtime@1.9.0_@types+node@24.9.1_esbuild@0.27.7_j_0ab6284791896eede12821cdcad72b95/node_modules/[4mvite[24m/dist/node/module-runner.js:1247:59)
+    at VitestModuleRunner.cachedRequest (file:///home/ubuntu/work/mt-8087-base/node_modules/[4m.pnpm[24m/vite@8.0.5_@emnapi+core@1.9.0_@emnapi+runtime@1.9.0_@types+node@24.9.1_esbuild@0.27.7_j_0ab6284791896eede12821cdcad72b95/node_modules/[4mvite[24m/dist/node/module-runner.js:1154:73)
+    at [90m/home/ubuntu/work/mt-8087-base/backend/[39msrc/api/routes/index.ts:35:1 {
+  code: [32m'ERR_ERL_KEY_GEN_IPV6'[39m,
+  help: [32m'https://express-rate-limit.github.io/ERR_ERL_KEY_GEN_IPV6/'[39m
+}
+
+ [31m❯[39m [30m[43m integration [49m[39m __tests__/__integration__/api/rate-limit-ipv6-subnet.spec.ts [2m([22m[2m3 tests[22m[2m | [22m[31m1 failed[39m[2m)[22m[32m 146[2mms[22m[39m
+[31m     [31m×[31m keeps refusing a second address in the same /64 after the first is exhausted[39m[32m 32[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[43m integration [49m[39m __tests__/__integration__/api/rate-limit-ipv6-subnet.spec.ts[2m > [22mrate limit key for IPv6 clients (GET /users/checkName)[2m > [22mkeeps refusing a second address in the same /64 after the first is exhausted
+[31m[1mAssertionError[22m: expected 200 to be 429 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 429[39m
+[31m+ 200[39m
+
+[36m [2m❯[22m __tests__/__integration__/api/rate-limit-ipv6-subnet.spec.ts:[2m51:46[22m[39m
+    [90m 49|[39m   it("keeps refusing a second address in the same /64 after the first …
+    [90m 50|[39m     [35mawait[39m [34mexhaust[39m([32m"2001:db8:b::1"[39m)[33m;[39m
+    [90m 51|[39m     [34mexpect[39m([35mawait[39m [34mcheckName[39m([32m"2001:db8:b::2"[39m))[33m.[39m[34mtoBe[39m([34m429[39m)[33m;[39m
+    [90m   |[39m                                              [31m^[39m
+    [90m 52|[39m   })[33m;[39m
+    [90m 53|[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m2 passed[39m[22m[90m (3)[39m
+[2m   Start at [22m 15:55:02
+[2m   Duration [22m 2.40s[2m (transform 406ms, setup 132ms, import 729ms, tests 146ms, environment 0ms)[22m
+
+[36mMongoDB stopping...[0m
+[36mRedis stopping...[0m
+[32mContainers stopped.[0m

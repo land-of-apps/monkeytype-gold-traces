@@ -1,0 +1,2 @@
+ordinary integration project: 192 recordings, 0 reach leaderboards.getCount, 0 reach user.checkIfPb, 6 reach logs.addImportantLog
+integration-isolated project: 17 recordings, 2 reach leaderboards.getCount (should_get_count, should_get_for_friends_only), 0 reach user.checkIfPb

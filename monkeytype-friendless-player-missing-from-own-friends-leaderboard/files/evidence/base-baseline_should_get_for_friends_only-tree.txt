@@ -1,0 +1,54 @@
+baseline_should_get_for_friends_only.appmap.json test_status: succeeded events: 170
+  mongodb.updateOne { uid: '6ab2a6d901557b73add2fe69' }
+mongodb.updateOne { uid: '6ab2a6d901557b73add2fe69' }
+  mongodb.findOne { uid: '6ab2a6d901557b73add2fe69' }
+    mongodb.find { uid: '6ab2a6d901557b73add2fe69' }
+  mongodb.updateOne { uid: '6ab2a6d901557b73add2fe6a' }
+mongodb.updateOne { uid: '6ab2a6d901557b73add2fe6a' }
+  mongodb.findOne { uid: '6ab2a6d901557b73add2fe6a' }
+    mongodb.find { uid: '6ab2a6d901557b73add2fe6a' }
+  mongodb.updateOne { uid: '6ab2a6d901557b73add2fe6b' }
+mongodb.updateOne { uid: '6ab2a6d901557b73add2fe6b' }
+  mongodb.findOne { uid: '6ab2a6d901557b73add2fe6b' }
+    mongodb.find { uid: '6ab2a6d901557b73add2fe6b' }
+  mongodb.updateOne { uid: '6ab2a6d901557b73add2fe6c' }
+mongodb.updateOne { uid: '6ab2a6d901557b73add2fe6c' }
+  mongodb.findOne { uid: '6ab2a6d901557b73add2fe6c' }
+    mongodb.find { uid: '6ab2a6d901557b73add2fe6c' }
+  mongodb.updateOne { uid: '6ab2a6d901557b73add2fe6d' }
+mongodb.updateOne { uid: '6ab2a6d901557b73add2fe6d' }
+  mongodb.findOne { uid: '6ab2a6d901557b73add2fe6d' }
+    mongodb.find { uid: '6ab2a6d901557b73add2fe6d' }
+  mongodb.aggregate [
+  { '$match': [Object] },
+  { '$sort': [Object] },
+  { '$project': [Object] },
+  { '$add
+  mongodb.aggregate [
+  { '$bucket': [Object] },
+  { '$replaceRoot': [Object] },
+  { '$group': [Object] },
+  {
+  mongodb.countDocuments { initiatorUid: '6ab2a6d901557b73add2fe6d' }
+mongodb.updateOne { _id: ObjectId { buffer: [Buffer [Uint8Array]] } }
+  mongodb.countDocuments { initiatorUid: '6ab2a6d901557b73add2fe6c' }
+mongodb.updateOne { _id: ObjectId { buffer: [Buffer [Uint8Array]] } }
+leaderboards.getCount -> Promise { 3 }
+  connections.aggregateWithAcceptedConnections -> Promise { [ { _id: [ObjectId] }, { _id: [ObjectId] }, { _id:
+    mongodb.aggregate [
+  { '$match': [Object] },
+  { '$project': [Object] },
+  { '$group': [Object] },
+  { '$pr
+leaderboards.getRank -> Promise { {
+  _id: ObjectId { buffer: [Buffer [Uint8Array]] 
+  connections.aggregateWithAcceptedConnections -> Promise { [
+  {
+    _id: [ObjectId],
+    acc: 90,
+    consis
+    mongodb.aggregate [
+  { '$match': [Object] },
+  { '$project': [Object] },
+  { '$group': [Object] },
+  { '$pr

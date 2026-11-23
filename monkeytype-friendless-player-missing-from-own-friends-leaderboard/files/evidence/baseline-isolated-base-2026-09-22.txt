@@ -1,0 +1,42 @@
+(Λ) Running with appmap-node version 2.27.0
+(Λ) Using config file $WORK/mt-7837-base/backend/appmap.yml
+(Λ) could not pre-patch 'mongodb' for instrumentation: Cannot find module 'mongodb'
+Require stack:
+- /home/ubuntu/.npm/_npx/c76987c9a3c183fa/node_modules/appmap-node/dist/register.js
+(Λ) could not pre-patch 'simple-git' for instrumentation: Cannot find module 'simple-git'
+Require stack:
+- /home/ubuntu/.npm/_npx/c76987c9a3c183fa/node_modules/appmap-node/dist/register.js
+(Λ) could not pre-patch 'mongodb' for instrumentation: Cannot find module 'mongodb'
+Require stack:
+- /home/ubuntu/.npm/_npx/c76987c9a3c183fa/node_modules/appmap-node/dist/register.js
+(Λ) could not pre-patch 'simple-git' for instrumentation: Cannot find module 'simple-git'
+Require stack:
+- /home/ubuntu/.npm/_npx/c76987c9a3c183fa/node_modules/appmap-node/dist/register.js
+[33m[MIXED_EXPORTS] Warning:[0m Entry module "vitest.config.ts" is using named (including "default", "projects") and default exports together. Consumers of your bundle will have to use `chunk.default` to access the default export, which may not be what you want. Use `output.exports: "named"` to disable this warning.
+
+
+[1m[46m RUN [49m[22m [36mv4.1.0 [39m[90m$WORK/mt-7837-base/backend[39m
+
+[36mMongoDB starting...[0m
+[32mMongoDB is running on mongodb://localhost:32848[0m
+[36mRedis starting...[0m
+[32mRedis is running on redis://localhost:32849[0m
+(Λ) Detected Vitest. Tests will be automatically recorded.
+Warning: A vi.mock("../../src/init/db") call in "$WORK/mt-7837-base/backend/__tests__/__integration__/setup-integration-tests.ts" is not at the top level of the module. Although it appears nested, it will be hoisted and executed before any tests run. Move it to the top level to reflect its actual execution order. This will become an error in a future version.
+See: https://vitest.dev/guide/mocking/modules#how-it-works
+Warning: A vi.mock("../src/utils/logger") call in "$WORK/mt-7837-base/backend/__tests__/setup-common-mocks.ts" is not at the top level of the module. Although it appears nested, it will be hoisted and executed before any tests run. Move it to the top level to reflect its actual execution order. This will become an error in a future version.
+See: https://vitest.dev/guide/mocking/modules#how-it-works
+Warning: A vi.mock("swagger-stats") call in "$WORK/mt-7837-base/backend/__tests__/setup-common-mocks.ts" is not at the top level of the module. Although it appears nested, it will be hoisted and executed before any tests run. Move it to the top level to reflect its actual execution order. This will become an error in a future version.
+See: https://vitest.dev/guide/mocking/modules#how-it-works
+Warning: A vi.mock("firebase-admin") call in "$WORK/mt-7837-base/backend/__tests__/setup-common-mocks.ts" is not at the top level of the module. Although it appears nested, it will be hoisted and executed before any tests run. Move it to the top level to reflect its actual execution order. This will become an error in a future version.
+See: https://vitest.dev/guide/mocking/modules#how-it-works
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m16 passed[39m[22m[90m (16)[39m
+[2m   Start at [22m 16:03:34
+[2m   Duration [22m 2.95s[2m (transform 115ms, setup 110ms, import 271ms, tests 640ms, environment 0ms)[22m
+
+[36mMongoDB stopping...[0m
+[36mRedis stopping...[0m
+[32mContainers stopped.[0m
+(Λ) Wrote $WORK/mt-7837-base/backend/tmp/appmap/process/2026-09-22T16-03-33.953Z.appmap.json

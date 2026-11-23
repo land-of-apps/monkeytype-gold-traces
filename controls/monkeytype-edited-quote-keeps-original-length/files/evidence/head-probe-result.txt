@@ -1,0 +1,29 @@
+(Λ) Running with appmap-node version 2.27.0
+(Λ) Using config file /home/ubuntu/work/mt-8274-head/backend/appmap.yml
+(Λ) could not pre-patch 'mongodb' for instrumentation: Cannot find module 'mongodb'
+Require stack:
+- /home/ubuntu/.npm/_npx/c76987c9a3c183fa/node_modules/appmap-node/dist/register.js
+(Λ) could not pre-patch 'simple-git' for instrumentation: Cannot find module 'simple-git'
+Require stack:
+- /home/ubuntu/.npm/_npx/c76987c9a3c183fa/node_modules/appmap-node/dist/register.js
+(Λ) could not pre-patch 'mongodb' for instrumentation: Cannot find module 'mongodb'
+Require stack:
+- /home/ubuntu/.npm/_npx/c76987c9a3c183fa/node_modules/appmap-node/dist/register.js
+(Λ) could not pre-patch 'simple-git' for instrumentation: Cannot find module 'simple-git'
+Require stack:
+- /home/ubuntu/.npm/_npx/c76987c9a3c183fa/node_modules/appmap-node/dist/register.js
+[MIXED_EXPORTS] Warning: Entry module "vitest.config.ts" is using named (including "default", "projects") and default exports together. Consumers of your bundle will have to use `chunk.default` to access the default export, which may not be what you want. Use `output.exports: "named"` to disable this warning.
+ RUN  v4.1.0 /home/ubuntu/work/mt-8274-head/backend
+MongoDB starting...
+MongoDB is running on mongodb://localhost:32795
+Redis starting...
+Redis is running on redis://localhost:32796
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  15:36:00
+   Duration  2.15s (transform 51ms, setup 118ms, import 39ms, tests 273ms, environment 0ms)
+MongoDB stopping...
+(Λ) Wrote 2 AppMaps to /home/ubuntu/work/mt-8274-head/backend/tmp/appmap/vitest/
+Redis stopping...
+Containers stopped.
+(Λ) Wrote /home/ubuntu/work/mt-8274-head/backend/tmp/appmap/process/2026-09-22T15-36-00.130Z.appmap.json

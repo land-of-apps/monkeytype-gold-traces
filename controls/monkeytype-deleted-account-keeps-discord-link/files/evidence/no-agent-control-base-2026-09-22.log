@@ -1,0 +1,45 @@
+[MIXED_EXPORTS] Warning: Entry module "vitest.config.ts" is using named (including "default", "projects") and default exports together. Consumers of your bundle will have to use `chunk.default` to access the default export, which may not be what you want. Use `output.exports: "named"` to disable this warning.
+ RUN  v4.1.0 /home/ubuntu/work/mt-8166-base/backend
+MongoDB starting...
+MongoDB is running on mongodb://localhost:32803
+Redis starting...
+Redis is running on redis://localhost:32804
+stdout | __tests__/__integration__/api/user-delete-unlinks-discord.spec.ts > deleting an account linked to Discord > tells George to unlink the Discord account
+user_deleted	6ab2a26ceb3c1ff036027103	"probe@example.com probeuser"
+stdout | __tests__/__integration__/api/user-delete-unlinks-discord.spec.ts > deleting an account linked to Discord
+Loading custom redis scripts...
+stderr | __tests__/__integration__/api/user-delete-unlinks-discord.spec.ts
+No anticheat module found. Continuing in dev mode, results will not be validated.
+ ❯  integration  __tests__/__integration__/api/user-delete-unlinks-discord.spec.ts (3 tests | 1 failed) 115ms
+     × tells George to unlink the Discord account 14ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL   integration  __tests__/__integration__/api/user-delete-unlinks-discord.spec.ts > deleting an account linked to Discord > tells George to unlink the Discord account
+AssertionError: expected [] to deep equally contain { name: 'unlinkDiscord', …(1) }
+- Expected:
+{
+  "data": {
+    "args": [
+      "123456789012345678",
+      "6ab2a26ceb3c1ff036027103",
+    ],
+    "name": "unlinkDiscord",
+  },
+  "name": "unlinkDiscord",
+}
++ Received:
+[]
+ ❯ __tests__/__integration__/api/user-delete-unlinks-discord.spec.ts:79:18
+     77|
+     78|     const jobs = await georgeJobs();
+     79|     expect(jobs).toContainEqual({
+       |                  ^
+     80|       name: "unlinkDiscord",
+     81|       data: { name: "unlinkDiscord", args: [DISCORD_ID, uid] },
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed (3)
+   Start at  15:44:42
+   Duration  2.18s (transform 444ms, setup 130ms, import 817ms, tests 115ms, environment 0ms)
+MongoDB stopping...
+Redis stopping...
+Containers stopped.

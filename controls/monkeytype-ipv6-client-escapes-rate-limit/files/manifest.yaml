@@ -1,0 +1,39 @@
+# Gold-traces manifest for the per-client rate limit. See the appmap-gold-traces skill.
+schema_version: 2
+
+revisions:
+  base: {sha: cef0297ac540f1765ee6d904b0b497d32407d43f, committed: "2026-06-17T15:46:04Z", note: master before monkeytype/monkeytype#8087}
+  head: {sha: 018e17198ab342184ce46704475bf3edb3c74f8a, committed: "2026-06-17T15:46:50Z", note: the squash commit of monkeytype/monkeytype#8087}
+
+commands:
+  framework: vitest
+  runner: >-
+    npx appmap-node pnpm vitest run --project=integration
+    __tests__/__integration__/api/rate-limit-ipv6-subnet.spec.ts
+  cwd: backend
+  record_env: {}   # MongoDB and Redis come from the suite's own Testcontainers
+
+entries:
+  - feature: rate-limit-one-address
+    test_file: backend/__tests__/__integration__/api/rate-limit-ipv6-subnet.spec.ts
+    test_name: stops the request after the limit from one address
+    appmap_path: files/traces/{base,head}/stops_the_request_after_the_limit_from_one_address.appmap.json
+    summary: >-
+      Eleven GET /users/checkName/:name from 2001:db8:a::1 (cf-connecting-ip), limit lowered to 10/min for the
+      probe. Ten 200s with a users.findOne each, then rate-limit.customHandler and 429. Same on both sides,
+      the only difference is the key getKey returns: the address on BASE, its /56 on HEAD.
+  - feature: rate-limit-same-64
+    test_file: backend/__tests__/__integration__/api/rate-limit-ipv6-subnet.spec.ts
+    test_name: keeps refusing a second address in the same /64 after the first is exhausted
+    appmap_path: files/traces/{base,head}/keeps_refusing_a_second_address_in_the_same_-64_after_the_first_is_exhausted.appmap.json
+    summary: >-
+      The window of 2001:db8:b::1 is filled, then one request from 2001:db8:b::2, the next address of the same
+      host. BASE: key '2001:db8:b::2', a fresh window, 200 and a users.findOne, test failed. HEAD: key
+      '2001:db8:b::/56', the filled window, customHandler, 429, test passed.
+  - feature: rate-limit-different-56
+    test_file: backend/__tests__/__integration__/api/rate-limit-ipv6-subnet.spec.ts
+    test_name: still serves an address in a different /56
+    appmap_path: files/traces/{base,head}/still_serves_an_address_in_a_different_-56.appmap.json
+    summary: >-
+      Control. The window of 2001:db8:c::1 is filled, then 2001:db8:1c00::1 (another /56) is served, 200 on
+      both sides. Passes on both.
