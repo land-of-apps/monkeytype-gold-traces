@@ -1,0 +1,36 @@
+{
+ "title": "What goes wrong on BASE",
+ "steps": [
+  {
+   "title": "A client calls the API from 2001:db8:b::1",
+   "sub": "The rate limit allows 10 requests"
+  },
+  {
+   "title": "The 11th request is refused",
+   "sub": "429 Too Many Requests",
+   "tone": "good"
+  },
+  {
+   "title": "The client switches to 2001:db8:b::2",
+   "sub": "Same network, next address"
+  },
+  {
+   "title": "The limiter keys on the full address",
+   "sub": "A new key, a fresh allowance: 200",
+   "tone": "bad"
+  }
+ ],
+ "looks": {
+  "title": "What the operator sees",
+  "value": "Limit enforced",
+  "sub": "429 after 10 requests",
+  "tone": "good"
+ },
+ "actual": {
+  "title": "Actual outcome",
+  "value": "Limit escaped",
+  "sub": "Every new IPv6 address gets 10 more",
+  "tone": "bad"
+ },
+ "caption": "From the recorded test on BASE cef0297ac and HEAD 018e17198 (PR 8087). Shown: the 11th request (from ::1) and the 12th (from ::2)."
+}

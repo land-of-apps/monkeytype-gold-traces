@@ -1,0 +1,36 @@
+{
+ "title": "What goes wrong on BASE",
+ "steps": [
+  {
+   "title": "A user submits a short quote",
+   "sub": "58 characters"
+  },
+  {
+   "title": "A moderator edits it and approves",
+   "sub": "The edited text is 226 characters"
+  },
+  {
+   "title": "approve() computes the length from the submission",
+   "sub": "Not from the edited text",
+   "tone": "bad"
+  },
+  {
+   "title": "The quote is stored with length 58",
+   "sub": "Filed among the short quotes",
+   "tone": "bad"
+  }
+ ],
+ "looks": {
+  "title": "What the moderator sees",
+  "value": "Quote approved",
+  "sub": "The edited text is published",
+  "tone": "good"
+ },
+ "actual": {
+  "title": "Actual outcome",
+  "value": "Wrong length",
+  "sub": "226 characters stored as 58",
+  "tone": "bad"
+ },
+ "caption": "From the recorded test approve_edited_text on BASE b9e6b7ed2 and HEAD 3fe152037 (PR 8274)."
+}

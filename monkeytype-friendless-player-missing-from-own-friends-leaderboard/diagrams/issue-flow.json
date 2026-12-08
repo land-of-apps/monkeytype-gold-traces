@@ -1,0 +1,36 @@
+{
+ "title": "What goes wrong (BASE and HEAD)",
+ "steps": [
+  {
+   "title": "A player has a leaderboard entry and no friends yet",
+   "sub": ""
+  },
+  {
+   "title": "They switch the leaderboard to friends only",
+   "sub": "leaderboards.getCount / get / getRank"
+  },
+  {
+   "title": "The query starts from the player's accepted friend rows",
+   "sub": "None match, so the step that adds the player's own id has no input",
+   "tone": "bad"
+  },
+  {
+   "title": "The player is left out",
+   "sub": "Count 0, empty list, no rank",
+   "tone": "bad"
+  }
+ ],
+ "looks": {
+  "title": "All-time leaderboard",
+  "value": "Player listed",
+  "sub": "Their result is there",
+  "tone": "good"
+ },
+ "actual": {
+  "title": "Friends leaderboard",
+  "value": "Player missing",
+  "sub": "Count 0, empty list, rank null",
+  "tone": "bad"
+ },
+ "caption": "From the recorded tests on HEAD 2f7b439c2 (PR 7837); BASE f5cb8e2c4 behaves the same. Both diagrams are from HEAD: no friends, then one friend."
+}

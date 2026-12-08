@@ -1,6 +1,37 @@
 # Monkeytype: deleting an account never tells the Discord bot to drop the link
 
-    track          control, known defect, HEAD is the fix; the review found it blind on BASE
+<!-- cover:start -->
+## At a glance
+
+Monkeytype can link an account to Discord, where a bot called George gives the user roles. On BASE, deleting the account removed it from every database collection but never told George to drop the Discord link, so the deleted user kept their Discord roles. PR 8166 queues the unlink task. **Data cleanup, other I/O, privacy.** Control case: the defect is on BASE and HEAD fixes it.
+
+![What goes wrong](diagrams/issue-flow.svg)
+
+## What the recordings show
+
+Every call, query and exception below is from the AppMap recordings committed in this folder. The boxes quote the source line behind each step. Drawn with the `appmap-diagram` skill from getappmap/skills; the notes behind them are in [`diagrams/`](diagrams/), so they can be drawn again.
+
+**Before** (BASE `45808f48b`): the deletion clears the user's data and leaderboards and stops; no queue job. The test fails.
+
+![sequence-base](diagrams/sequence-base.png)
+
+**After** (HEAD `ee2438fe5`): after the purges, `unlinkDiscord` builds a George task to drop the link.
+
+![sequence-head](diagrams/sequence-head.png)
+
+## Reproduce it
+
+```sh
+./reproduce.sh            # rebuild both commits and compare the committed recordings
+RECORD=1 ./reproduce.sh   # also re-run the tests and re-record
+```
+
+Full requirements and steps: [Reproduce the review](#reproduce-the-review).
+
+---
+<!-- cover:end -->
+
+track          control, known defect, HEAD is the fix; the review found it blind on BASE
     upstream       monkeytype/monkeytype
     what it is     Typing test website: accounts, results, leaderboards, optional link between a
                    Monkeytype account and a Discord account, acted on by a separate bot ("George")

@@ -1,0 +1,41 @@
+{
+ "title": "Before PR 8274 (BASE b9e6b7ed2)",
+ "subtitle": "The approved quote keeps the submission's length.",
+ "pageTitle": "Before PR 8274 (BASE b9e6b7ed2)",
+ "setup": false,
+ "notes": [
+  {
+   "end": "approve#1",
+   "kind": "error",
+   "lines": [
+    "length: 58 for 226 characters"
+   ]
+  }
+ ],
+ "hide": [
+  "E",
+  "E#1",
+  "c",
+  "c#1",
+  "deleteMany",
+  "deleteMany#1",
+  "find",
+  "find#1",
+  "getNewQuoteCollection",
+  "getNewQuoteCollection#1",
+  "getNewQuoteCollection#2",
+  "getNewQuoteCollection#3",
+  "getNewQuoteCollection#4",
+  "insertOne",
+  "insertOne#1"
+ ],
+ "laneLabels": {
+  "package:src/dal": {
+   "sub": "new-quotes"
+  },
+  "package:mongodb": {
+   "sub": "new-quotes"
+  }
+ },
+ "expand": []
+}

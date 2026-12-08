@@ -1,0 +1,91 @@
+{
+ "summary": "Monkeytype (a typing-test site) has a friends-only leaderboard meant to show the player and their accepted friends. Its database query starts from the player's friend rows and adds the player's own id later. A player with no friends matches no row, so their own id is never added: they vanish from their own friends leaderboard (count 0, empty list, no rank), though they are on the all-time board. PR 7837 changed the end of this query and left the start as it was. **Data correctness, database queries.** Novel, latent on BASE and unchanged by HEAD.",
+ "flow": {
+  "title": "What goes wrong (BASE and HEAD)",
+  "steps": [
+   {
+    "title": "A player has a leaderboard entry and no friends yet",
+    "sub": ""
+   },
+   {
+    "title": "They switch the leaderboard to friends only",
+    "sub": "leaderboards.getCount / get / getRank"
+   },
+   {
+    "title": "The query starts from the player's accepted friend rows",
+    "sub": "None match, so the step that adds the player's own id has no input",
+    "tone": "bad"
+   },
+   {
+    "title": "The player is left out",
+    "sub": "Count 0, empty list, no rank",
+    "tone": "bad"
+   }
+  ],
+  "looks": {
+   "title": "All-time leaderboard",
+   "value": "Player listed",
+   "sub": "Their result is there",
+   "tone": "good"
+  },
+  "actual": {
+   "title": "Friends leaderboard",
+   "value": "Player missing",
+   "sub": "Count 0, empty list, rank null",
+   "tone": "bad"
+  },
+  "caption": "From the recorded tests on HEAD 2f7b439c2 (PR 7837); BASE f5cb8e2c4 behaves the same. Both diagrams are from HEAD: no friends, then one friend."
+ },
+ "diagrams": [
+  {
+   "name": "sequence-no-friends",
+   "trace": "files/traces/head/counts_a_player_with_no_friends_as_one_entry_on_their_own_friends_leaderboard.appmap.json",
+   "caption": "**No friends** (HEAD `2f7b439c2`): `aggregateWithAcceptedConnections` finds no friend rows, so the pipeline returns nothing and `getCount` returns 0. The test fails.",
+   "notes": {
+    "keep": [
+     "getCount#1",
+     "aggregateWithAcceptedConnections#1",
+     "aggregate#3"
+    ],
+    "title": "Player with no friends (HEAD 2f7b439c2)",
+    "subtitle": "The query returns nothing: the player is not counted.",
+    "pageTitle": "Player with no friends (HEAD 2f7b439c2)",
+    "setup": false,
+    "notes": [
+     {
+      "end": "getCount#1",
+      "kind": "error",
+      "lines": [
+       "Returns 0: player missing"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "sequence-one-friend",
+   "trace": "files/traces/head/counts_the_player_and_one_accepted_friend_as_two.appmap.json",
+   "caption": "**One friend** (HEAD `2f7b439c2`): the same pipeline now has a friend row to start from, adds the player, and returns two entries.",
+   "notes": {
+    "keep": [
+     "getCount#1",
+     "aggregateWithAcceptedConnections#1",
+     "aggregate#3"
+    ],
+    "title": "Player with one friend (HEAD 2f7b439c2)",
+    "subtitle": "The same query returns the friend and the player.",
+    "pageTitle": "Player with one friend (HEAD 2f7b439c2)",
+    "setup": false,
+    "notes": [
+     {
+      "end": "getCount#1",
+      "kind": "ok",
+      "lines": [
+       "Returns 2"
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

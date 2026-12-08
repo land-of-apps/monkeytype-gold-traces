@@ -1,0 +1,97 @@
+{
+ "summary": "Monkeytype can link an account to Discord, where a bot called George gives the user roles. On BASE, deleting the account removed it from every database collection but never told George to drop the Discord link, so the deleted user kept their Discord roles. PR 8166 queues the unlink task. **Data cleanup, other I/O, privacy.** Control case: the defect is on BASE and HEAD fixes it.",
+ "flow": {
+  "title": "What goes wrong on BASE",
+  "steps": [
+   {
+    "title": "A user has linked their Discord account",
+    "sub": "The George bot gave them roles"
+   },
+   {
+    "title": "They delete their Monkeytype account",
+    "sub": "DELETE /users"
+   },
+   {
+    "title": "Nine collections and two leaderboards are purged",
+    "sub": "",
+    "tone": "good"
+   },
+   {
+    "title": "No task is sent to George",
+    "sub": "The Discord link and roles stay",
+    "tone": "bad"
+   }
+  ],
+  "looks": {
+   "title": "What the user sees",
+   "value": "Account deleted",
+   "sub": "200 OK",
+   "tone": "good"
+  },
+  "actual": {
+   "title": "Actual outcome",
+   "value": "Still linked on Discord",
+   "sub": "Roles stay with a deleted account",
+   "tone": "bad"
+  },
+  "caption": "From the recorded test 'tells George to unlink the Discord account' on BASE 45808f48b and HEAD ee2438fe5 (PR 8166)."
+ },
+ "diagrams": [
+  {
+   "name": "sequence-base",
+   "trace": "files/traces/base/tells_George_to_unlink_the_Discord_account.appmap.json",
+   "caption": "**Before** (BASE `45808f48b`): the deletion clears the user's data and leaderboards and stops; no queue job. The test fails.",
+   "notes": {
+    "keep": [
+     "deleteUser#2",
+     "deleteOne#1",
+     "purgeUserFromDailyLeaderboards#1",
+     "deleteByUid#1",
+     "unlinkDiscord#1",
+     "buildGeorgeTask#1"
+    ],
+    "title": "Before PR 8166 (BASE 45808f48b)",
+    "subtitle": "Everything is deleted except the Discord link.",
+    "pageTitle": "Before PR 8166 (BASE 45808f48b)",
+    "setup": false,
+    "notes": [
+     {
+      "end": "deleteUser#2",
+      "kind": "error",
+      "lines": [
+       "No unlink task for George"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "sequence-head",
+   "trace": "files/traces/head/tells_George_to_unlink_the_Discord_account.appmap.json",
+   "caption": "**After** (HEAD `ee2438fe5`): after the purges, `unlinkDiscord` builds a George task to drop the link.",
+   "notes": {
+    "keep": [
+     "deleteUser#2",
+     "deleteOne#1",
+     "purgeUserFromDailyLeaderboards#1",
+     "deleteByUid#1",
+     "unlinkDiscord#1",
+     "buildGeorgeTask#1"
+    ],
+    "title": "After PR 8166 (HEAD ee2438fe5)",
+    "subtitle": "An unlink task is queued for George.",
+    "pageTitle": "After PR 8166 (HEAD ee2438fe5)",
+    "setup": false,
+    "notes": [
+     {
+      "end": "unlinkDiscord#1",
+      "kind": "ok",
+      "lines": [
+       "Unlink task queued"
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

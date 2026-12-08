@@ -1,0 +1,36 @@
+{
+ "title": "What goes wrong on BASE",
+ "steps": [
+  {
+   "title": "A user has linked their Discord account",
+   "sub": "The George bot gave them roles"
+  },
+  {
+   "title": "They delete their Monkeytype account",
+   "sub": "DELETE /users"
+  },
+  {
+   "title": "Nine collections and two leaderboards are purged",
+   "sub": "",
+   "tone": "good"
+  },
+  {
+   "title": "No task is sent to George",
+   "sub": "The Discord link and roles stay",
+   "tone": "bad"
+  }
+ ],
+ "looks": {
+  "title": "What the user sees",
+  "value": "Account deleted",
+  "sub": "200 OK",
+  "tone": "good"
+ },
+ "actual": {
+  "title": "Actual outcome",
+  "value": "Still linked on Discord",
+  "sub": "Roles stay with a deleted account",
+  "tone": "bad"
+ },
+ "caption": "From the recorded test 'tells George to unlink the Discord account' on BASE 45808f48b and HEAD ee2438fe5 (PR 8166)."
+}

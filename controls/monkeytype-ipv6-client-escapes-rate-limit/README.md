@@ -1,6 +1,37 @@
 # Monkeytype: an IPv6 client gets a fresh rate-limit window with every address it owns
 
-    track          control, known defect, HEAD is the fix; the review found it blind on BASE
+<!-- cover:start -->
+## At a glance
+
+Monkeytype limits how many requests one client can make. The limit was keyed on the client's full IP address. A home or cloud IPv6 connection owns billions of addresses, so a client that hit the limit could simply switch to the next address and get a fresh allowance. PR 8087 keys IPv6 clients on their network block (/56) instead. **Security, resiliency, web requests.** Control case: the defect is on BASE and HEAD fixes it.
+
+![What goes wrong](diagrams/issue-flow.svg)
+
+## What the recordings show
+
+Every call, query and exception below is from the AppMap recordings committed in this folder. The boxes quote the source line behind each step. Drawn with the `appmap-diagram` skill from getappmap/skills; the notes behind them are in [`diagrams/`](diagrams/), so they can be drawn again.
+
+**Before** (BASE `cef0297ac`, requests 11 and 12 of the recording): the 11th request from `::1` is refused, but the key is the full address, so the 12th from `::2` gets a fresh allowance and is served (200). The test fails.
+
+![sequence-base](diagrams/sequence-base.png)
+
+**After** (HEAD `018e17198`, requests 11 and 12 of the recording): both requests are keyed `2001:db8:b::/56`, so the 12th request from the second address is refused too (429).
+
+![sequence-head](diagrams/sequence-head.png)
+
+## Reproduce it
+
+```sh
+./reproduce.sh            # rebuild both commits and compare the committed recordings
+RECORD=1 ./reproduce.sh   # also re-run the tests and re-record
+```
+
+Full requirements and steps: [Reproduce the review](#reproduce-the-review).
+
+---
+<!-- cover:end -->
+
+track          control, known defect, HEAD is the fix; the review found it blind on BASE
     upstream       monkeytype/monkeytype
     what it is     Typing test website: accounts, results, leaderboards, a public REST API with
                    per-client rate limits on every route (express-rate-limit, in-memory store)

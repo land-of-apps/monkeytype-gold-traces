@@ -1,0 +1,115 @@
+{
+ "summary": "Monkeytype limits how many requests one client can make. The limit was keyed on the client's full IP address. A home or cloud IPv6 connection owns billions of addresses, so a client that hit the limit could simply switch to the next address and get a fresh allowance. PR 8087 keys IPv6 clients on their network block (/56) instead. **Security, resiliency, web requests.** Control case: the defect is on BASE and HEAD fixes it.",
+ "flow": {
+  "title": "What goes wrong on BASE",
+  "steps": [
+   {
+    "title": "A client calls the API from 2001:db8:b::1",
+    "sub": "The rate limit allows 10 requests"
+   },
+   {
+    "title": "The 11th request is refused",
+    "sub": "429 Too Many Requests",
+    "tone": "good"
+   },
+   {
+    "title": "The client switches to 2001:db8:b::2",
+    "sub": "Same network, next address"
+   },
+   {
+    "title": "The limiter keys on the full address",
+    "sub": "A new key, a fresh allowance: 200",
+    "tone": "bad"
+   }
+  ],
+  "looks": {
+   "title": "What the operator sees",
+   "value": "Limit enforced",
+   "sub": "429 after 10 requests",
+   "tone": "good"
+  },
+  "actual": {
+   "title": "Actual outcome",
+   "value": "Limit escaped",
+   "sub": "Every new IPv6 address gets 10 more",
+   "tone": "bad"
+  },
+  "caption": "From the recorded test on BASE cef0297ac and HEAD 018e17198 (PR 8087). Shown: the 11th request (from ::1) and the 12th (from ::2)."
+ },
+ "diagrams": [
+  {
+   "name": "sequence-base",
+   "trace": "files/traces/base/keeps_refusing_a_second_address_in_the_same_-64_after_the_first_is_exhausted.appmap.json",
+   "caption": "**Before** (BASE `cef0297ac`, requests 11 and 12 of the recording): the 11th request from `::1` is refused, but the key is the full address, so the 12th from `::2` gets a fresh allowance and is served (200). The test fails.",
+   "notes": {
+    "keep": [
+     "badAuthRateLimiterHandler#1",
+     "getKeyWithUid#1",
+     "badAuthRateLimiterHandler#2",
+     "getKeyWithUid#2"
+    ],
+    "title": "Before PR 8087 (BASE cef0297ac)",
+    "subtitle": "The key is the full address: a new address escapes the limit.",
+    "pageTitle": "Before PR 8087 (BASE cef0297ac)",
+    "setup": false,
+    "notes": [
+     {
+      "end": "badAuthRateLimiterHandler#1",
+      "kind": "info",
+      "lines": [
+       "11th request: limit reached, 429"
+      ]
+     },
+     {
+      "end": "badAuthRateLimiterHandler#2",
+      "kind": "error",
+      "lines": [
+       "key '2001:db8:b::2': new allowance, 200"
+      ]
+     }
+    ],
+    "excerptRoots": [
+     11,
+     12
+    ]
+   }
+  },
+  {
+   "name": "sequence-head",
+   "trace": "files/traces/head/keeps_refusing_a_second_address_in_the_same_-64_after_the_first_is_exhausted.appmap.json",
+   "caption": "**After** (HEAD `018e17198`, requests 11 and 12 of the recording): both requests are keyed `2001:db8:b::/56`, so the 12th request from the second address is refused too (429).",
+   "notes": {
+    "keep": [
+     "badAuthRateLimiterHandler#1",
+     "getKeyWithUid#1",
+     "badAuthRateLimiterHandler#2",
+     "getKeyWithUid#2"
+    ],
+    "title": "After PR 8087 (HEAD 018e17198)",
+    "subtitle": "Keyed on the /56 block: the second address is refused too.",
+    "pageTitle": "After PR 8087 (HEAD 018e17198)",
+    "setup": false,
+    "notes": [
+     {
+      "end": "badAuthRateLimiterHandler#1",
+      "kind": "info",
+      "lines": [
+       "11th request: limit reached, 429"
+      ]
+     },
+     {
+      "end": "badAuthRateLimiterHandler#2",
+      "kind": "ok",
+      "lines": [
+       "key '2001:db8:b::/56': 429"
+      ]
+     }
+    ],
+    "excerptRoots": [
+     11,
+     12
+    ]
+   }
+  }
+ ]
+}

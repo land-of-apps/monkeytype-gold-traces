@@ -1,0 +1,91 @@
+{
+ "summary": "Monkeytype users submit quotes that moderators approve, sometimes after editing the text. On BASE, an edited quote was saved with the length of the original submission rather than of the edited text (58 characters recorded for a 226-character quote), so length filters and quote groups put it in the wrong place. PR 8274 measures the text that is actually stored. **Data correctness.** Control case: the defect is on BASE and HEAD fixes it.",
+ "flow": {
+  "title": "What goes wrong on BASE",
+  "steps": [
+   {
+    "title": "A user submits a short quote",
+    "sub": "58 characters"
+   },
+   {
+    "title": "A moderator edits it and approves",
+    "sub": "The edited text is 226 characters"
+   },
+   {
+    "title": "approve() computes the length from the submission",
+    "sub": "Not from the edited text",
+    "tone": "bad"
+   },
+   {
+    "title": "The quote is stored with length 58",
+    "sub": "Filed among the short quotes",
+    "tone": "bad"
+   }
+  ],
+  "looks": {
+   "title": "What the moderator sees",
+   "value": "Quote approved",
+   "sub": "The edited text is published",
+   "tone": "good"
+  },
+  "actual": {
+   "title": "Actual outcome",
+   "value": "Wrong length",
+   "sub": "226 characters stored as 58",
+   "tone": "bad"
+  },
+  "caption": "From the recorded test approve_edited_text on BASE b9e6b7ed2 and HEAD 3fe152037 (PR 8274)."
+ },
+ "diagrams": [
+  {
+   "name": "sequence-base",
+   "trace": "files/traces/base/approve_edited_text.appmap.json",
+   "caption": "**Before** (BASE `b9e6b7ed2`): `approve` reads the submission, deletes it, and returns the quote with the original text's length (58). The test fails.",
+   "notes": {
+    "keep": [
+     "approve#1",
+     "findOne#1",
+     "deleteOne#1"
+    ],
+    "title": "Before PR 8274 (BASE b9e6b7ed2)",
+    "subtitle": "The approved quote keeps the submission's length.",
+    "pageTitle": "Before PR 8274 (BASE b9e6b7ed2)",
+    "setup": false,
+    "notes": [
+     {
+      "end": "approve#1",
+      "kind": "error",
+      "lines": [
+       "length: 58 for 226 characters"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "sequence-head",
+   "trace": "files/traces/head/approve_edited_text.appmap.json",
+   "caption": "**After** (HEAD `3fe152037`): the same calls, but the length is taken from the edited text (226).",
+   "notes": {
+    "keep": [
+     "approve#1",
+     "findOne#1",
+     "deleteOne#1"
+    ],
+    "title": "After PR 8274 (HEAD 3fe152037)",
+    "subtitle": "The length is measured on the edited text.",
+    "pageTitle": "After PR 8274 (HEAD 3fe152037)",
+    "setup": false,
+    "notes": [
+     {
+      "end": "approve#1",
+      "kind": "ok",
+      "lines": [
+       "length: 226"
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

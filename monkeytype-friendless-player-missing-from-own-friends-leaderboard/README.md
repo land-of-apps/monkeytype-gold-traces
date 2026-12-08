@@ -1,6 +1,37 @@
 # Monkeytype: a player with no friends is missing from their own friends leaderboard
 
-    track          novel, latent on BASE and unchanged by HEAD; still on upstream master when reviewed
+<!-- cover:start -->
+## At a glance
+
+Monkeytype (a typing-test site) has a friends-only leaderboard meant to show the player and their accepted friends. Its database query starts from the player's friend rows and adds the player's own id later. A player with no friends matches no row, so their own id is never added: they vanish from their own friends leaderboard (count 0, empty list, no rank), though they are on the all-time board. PR 7837 changed the end of this query and left the start as it was. **Data correctness, database queries.** Novel, latent on BASE and unchanged by HEAD.
+
+![What goes wrong](diagrams/issue-flow.svg)
+
+## What the recordings show
+
+Every call, query and exception below is from the AppMap recordings committed in this folder. The boxes quote the source line behind each step. Drawn with the `appmap-diagram` skill from getappmap/skills; the notes behind them are in [`diagrams/`](diagrams/), so they can be drawn again.
+
+**No friends** (HEAD `2f7b439c2`): `aggregateWithAcceptedConnections` finds no friend rows, so the pipeline returns nothing and `getCount` returns 0. The test fails.
+
+![sequence-no-friends](diagrams/sequence-no-friends.png)
+
+**One friend** (HEAD `2f7b439c2`): the same pipeline now has a friend row to start from, adds the player, and returns two entries.
+
+![sequence-one-friend](diagrams/sequence-one-friend.png)
+
+## Reproduce it
+
+```sh
+./reproduce.sh            # rebuild both commits and compare the committed recordings
+RECORD=1 ./reproduce.sh   # also re-run the tests and re-record
+```
+
+Full requirements and steps: [Reproduce the review](#reproduce-the-review).
+
+---
+<!-- cover:end -->
+
+track          novel, latent on BASE and unchanged by HEAD; still on upstream master when reviewed
     upstream       monkeytype/monkeytype
     what it is     Typing test website: accounts, results, all-time leaderboards, and since 2026 a
                    "friends only" view of each leaderboard (the player and their accepted connections)

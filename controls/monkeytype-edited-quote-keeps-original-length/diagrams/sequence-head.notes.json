@@ -1,0 +1,44 @@
+{
+ "title": "After PR 8274 (HEAD 3fe152037)",
+ "subtitle": "The length is measured on the edited text.",
+ "pageTitle": "After PR 8274 (HEAD 3fe152037)",
+ "setup": false,
+ "notes": [
+  {
+   "end": "approve#1",
+   "kind": "ok",
+   "lines": [
+    "length: 226"
+   ]
+  }
+ ],
+ "hide": [
+  "E",
+  "E#1",
+  "c",
+  "c#1",
+  "deleteMany",
+  "deleteMany#1",
+  "find",
+  "find#1",
+  "find#2",
+  "findOne#2",
+  "getNewQuoteCollection",
+  "getNewQuoteCollection#1",
+  "getNewQuoteCollection#2",
+  "getNewQuoteCollection#3",
+  "getNewQuoteCollection#4",
+  "getNewQuoteCollection#5",
+  "insertOne",
+  "insertOne#1"
+ ],
+ "laneLabels": {
+  "package:src/dal": {
+   "sub": "new-quotes"
+  },
+  "package:mongodb": {
+   "sub": "new-quotes"
+  }
+ },
+ "expand": []
+}

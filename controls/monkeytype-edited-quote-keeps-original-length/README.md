@@ -1,6 +1,37 @@
 # Monkeytype: a moderator-edited quote is stored with the original text's length
 
-    track          control, known defect, HEAD is the fix; the review found it blind on BASE
+<!-- cover:start -->
+## At a glance
+
+Monkeytype users submit quotes that moderators approve, sometimes after editing the text. On BASE, an edited quote was saved with the length of the original submission rather than of the edited text (58 characters recorded for a 226-character quote), so length filters and quote groups put it in the wrong place. PR 8274 measures the text that is actually stored. **Data correctness.** Control case: the defect is on BASE and HEAD fixes it.
+
+![What goes wrong](diagrams/issue-flow.svg)
+
+## What the recordings show
+
+Every call, query and exception below is from the AppMap recordings committed in this folder. The boxes quote the source line behind each step. Drawn with the `appmap-diagram` skill from getappmap/skills; the notes behind them are in [`diagrams/`](diagrams/), so they can be drawn again.
+
+**Before** (BASE `b9e6b7ed2`): `approve` reads the submission, deletes it, and returns the quote with the original text's length (58). The test fails.
+
+![sequence-base](diagrams/sequence-base.png)
+
+**After** (HEAD `3fe152037`): the same calls, but the length is taken from the edited text (226).
+
+![sequence-head](diagrams/sequence-head.png)
+
+## Reproduce it
+
+```sh
+./reproduce.sh            # rebuild both commits and compare the committed recordings
+RECORD=1 ./reproduce.sh   # also re-run the tests and re-record
+```
+
+Full requirements and steps: [Reproduce the review](#reproduce-the-review).
+
+---
+<!-- cover:end -->
+
+track          control, known defect, HEAD is the fix; the review found it blind on BASE
     upstream       monkeytype/monkeytype
     what it is     Typing test website: accounts, results, leaderboards, and a moderated queue
                    of user-submitted quotes that ships to every client as JSON
